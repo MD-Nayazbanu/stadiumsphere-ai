@@ -1,0 +1,86 @@
+/**
+ * @fileoverview Premium enterprise theme tokens and accessibility overrides.
+ */
+
+:root {
+  --bg-base: #FAFBFC;
+  --bg-surface: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --border-color: #E5E7EB;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --primary-color: #0057B8;
+  --secondary-color: #2563EB;
+  --accent-color: #10B981;
+  --danger-color: #EF4444;
+  --warning-color: #F59E0B;
+  --accent-glow: rgba(16, 185, 129, 0.14);
+  --fifa-red: #EF4444;
+  --fifa-red-glow: rgba(239, 68, 68, 0.16);
+  --warning-amber: #F59E0B;
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.08);
+  --border-radius-sm: 10px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 18px;
+}
+
+.theme-light {
+  --bg-base: #FAFBFC;
+  --bg-surface: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --border-color: #E5E7EB;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --primary-color: #0057B8;
+  --secondary-color: #2563EB;
+  --accent-color: #10B981;
+  --danger-color: #EF4444;
+  --warning-color: #F59E0B;
+  --accent-glow: rgba(16, 185, 129, 0.14);
+  --fifa-red: #EF4444;
+  --fifa-red-glow: rgba(239, 68, 68, 0.16);
+  --warning-amber: #F59E0B;
+  --header-bg: rgba(255, 255, 255, 0.95);
+}
+
+.theme-high-contrast {
+  --bg-base: #000000;
+  --bg-surface: #000000;
+  --bg-card: #000000;
+  --border-color: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #ffff00;
+  --primary-color: #ffffff;
+  --secondary-color: #ffffff;
+  --accent-color: #ffff00;
+  --danger-color: #ff0000;
+  --warning-color: #ffff00;
+  --accent-glow: transparent;
+  --fifa-red: #ff0000;
+  --fifa-red-glow: transparent;
+  --warning-amber: #ffff00;
+  --header-bg: #000000;
+  --shadow-sm: none;
+  --shadow-lg: none;
+}
+
+.theme-colorblind {
+  --primary-color: #0057B8;
+  --secondary-color: #2563EB;
+  --accent-color: #0072B2;
+  --danger-color: #D55E00;
+  --warning-color: #F0E442;
+  --fifa-red: #D55E00;
+}
+
+.font-normal { font-size: 16px; }
+.font-large { font-size: 19px; }
+.font-xlarge { font-size: 22px; }
+
+.reduced-motion * {
+  animation: none !important;
+  transition: none !important;
+}

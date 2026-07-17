@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StadiumSphere AI - Tournament Operations Command & Fan Companion</title>
+  <meta name="description" content="GenAI-Powered Smart Stadium and Tournament Operations Platform designed for FIFA World Cup 2026.">
+
+  <link rel="stylesheet" href="./css/themes.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar navigation">
+
+  <div id="screen-reader-announcer" class="sr-only" aria-live="polite"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <label for="sidebar-toggle" class="sidebar-toggle-label" aria-label="Toggle sidebar navigation">
+      <i class="fas fa-bars"></i>
+    </label>
+
+    <header role="banner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div class="brand-copy">
+          <h1 data-i18n="title">StadiumSphere <span>AI</span></h1>
+          <p>Smart Stadium Operations Command Center</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <label class="header-search" for="global-search">
+          <i class="fas fa-search"></i>
+          <input id="global-search" type="text" placeholder="Search operations" aria-label="Search operations">
+        </label>
+        <div class="header-pill"><i class="fas fa-cloud-sun"></i> <span>24°C • Clear</span></div>
+        <div class="header-pill"><i class="fas fa-stadium"></i> <span>AT&T Stadium</span></div>
+        <span class="status-badge status-online" id="conn-status-indicator">
+          <i class="fas fa-signal"></i> <span data-i18n="status_online">Connected</span>
+        </span>
+        <span class="status-badge status-success" id="sync-status-indicator">
+          <i class="fas fa-server"></i> <span data-i18n="sync_success">Firebase Synced</span>
+        </span>
+        <div class="header-language">
+          <i class="fas fa-language"></i>
+          <select id="global-lang-select" class="btn btn-secondary" aria-label="Select application language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+            <option value="pt">Português</option>
+          </select>
+        </div>
+        <button class="icon-button" aria-label="Notifications"><i class="fas fa-bell"></i></button>
+        <button class="icon-button profile-button" aria-label="User profile"><i class="fas fa-user"></i></button>
+      </div>
+    </header>
+
+    <div class="app-container">
+      <aside role="navigation" aria-label="Sidebar Menu">
+        <div class="nav-brand">
+          <div class="brand-mark" aria-hidden="true">S</div>
+          <div>
+            <strong>StadiumSphere AI</strong>
+            <span>2026 Tournament Ops</span>
+          </div>
+        </div>
+
+        <div class="nav-menu">
+          <a href="#dashboard" class="nav-link active"><i class="fas fa-columns"></i> <span data-i18n="match_center">Dashboard</span></a>
+          <a href="#navigator" class="nav-link"><i class="fas fa-route"></i> <span data-i18n="navigator">Navigation</span></a>
+          <a href="#crowd" class="nav-link"><i class="fas fa-chart-area"></i> <span data-i18n="crowd_intel">Crowd</span></a>
+          <a href="#transport" class="nav-link"><i class="fas fa-bus"></i> <span data-i18n="transport">Transportation</span></a>
+          <a href="#accessibility" class="nav-link"><i class="fas fa-wheelchair"></i> <span data-i18n="accessibility">Accessibility</span></a>
+          <a href="#sustainability" class="nav-link"><i class="fas fa-leaf"></i> <span data-i18n="sustainability">Sustainability</span></a>
+          <a href="#emergency" class="nav-link"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="emergency">Emergency</span></a>
+          <a href="#chat-widget" class="nav-link"><i class="fas fa-brain"></i> <span>AI Assistant</span></a>
+          <a href="#diagnostics" class="nav-link"><i class="fas fa-chart-line"></i> <span>Analytics</span></a>
+          <a href="#diagnostics" class="nav-link"><i class="fas fa-stethoscope"></i> <span data-i18n="diagnostics">Diagnostics</span></a>
+          <a href="#accessibility" class="nav-link"><i class="fas fa-sliders-h"></i> <span>Settings</span></a>
+        </div>
+
+        <div class="app-info">
+          <strong>StadiumSphere AI</strong>
+          <span>v1.2.0 • FIFA World Cup 2026</span>
+        </div>
+      </aside>
+
+      <main id="main-content" role="main">
+        <section class="page-hero" aria-label="Executive overview">
+          <div class="hero-copy">
+            <p class="eyebrow">FIFA World Cup 2026 • Live Command Center</p>
+            <h2>Welcome back, Tournament Operations</h2>
+            <p>Monitor venue readiness, crowd movement, transport flow, sustainability, and incident response from one premium control surface.</p>
+            <div class="hero-actions">
+              <a href="#emergency" class="btn btn-primary"><i class="fas fa-bolt"></i> Review alerts</a>
+              <a href="#navigator" class="btn btn-secondary"><i class="fas fa-route"></i> Open navigator</a>
+            </div>
+          </div>
+          <div class="hero-status-stack">
+            <div class="hero-stat-card">
+              <span class="eyebrow">Current Stadium Status</span>
+              <strong>Operational Excellence</strong>
+              <p>All core systems running nominally with 6 active watchpoints.</p>
+            </div>
+            <div class="hero-stat-card">
+              <span class="eyebrow">Weather Summary</span>
+              <strong>24°C • Clear Skies</strong>
+              <p>Wind is light and rooftop operations remain in standard mode.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="insight-strip" aria-label="Quick actions and summary">
+          <div class="insight-pill"><i class="fas fa-shield-alt"></i> Security posture stable</div>
+          <div class="insight-pill"><i class="fas fa-bus"></i> Transit throughput 92%</div>
+          <div class="insight-pill"><i class="fas fa-leaf"></i> Carbon savings +18%</div>
+          <div class="insight-pill"><i class="fas fa-wheelchair"></i> Accessibility requests 4</div>
+        </section>
+
+        <div class="module-content">
+          <section id="view-dashboard" class="view-section active" aria-labelledby="view-dashboard-title"></section>
+          <section id="view-navigator" class="view-section" aria-labelledby="view-navigator-title"></section>
+          <section id="view-crowd" class="view-section" aria-labelledby="view-crowd-title"></section>
+          <section id="view-operations" class="view-section" aria-labelledby="view-operations-title"></section>
+          <section id="view-volunteer" class="view-section" aria-labelledby="view-volunteer-title"></section>
+          <section id="view-accessibility" class="view-section" aria-labelledby="view-accessibility-title"></section>
+          <section id="view-transport" class="view-section" aria-labelledby="view-transport-title"></section>
+          <section id="view-sustainability" class="view-section" aria-labelledby="view-sustainability-title"></section>
+          <section id="view-fan" class="view-section" aria-labelledby="view-fan-title"></section>
+          <section id="view-emergency" class="view-section" aria-labelledby="view-emergency-title"></section>
+          <section id="view-diagnostics" class="view-section" aria-labelledby="view-diagnostics-title"></section>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <a href="#dashboard" class="mobile-nav-link active"><i class="fas fa-columns"></i><span>Home</span></a>
+      <a href="#crowd" class="mobile-nav-link"><i class="fas fa-chart-area"></i><span>Crowd</span></a>
+      <a href="#transport" class="mobile-nav-link"><i class="fas fa-bus"></i><span>Transit</span></a>
+      <a href="#emergency" class="mobile-nav-link"><i class="fas fa-exclamation-triangle"></i><span>Alerts</span></a>
+    </nav>
+
+    <div class="ai-assistant-widget" id="chat-widget" role="region" aria-label="AI Decision Assistant Widget">
+      <div class="ai-assistant-header" id="chat-toggle">
+        <strong><i class="fas fa-brain"></i> <span data-i18n="chat_title">AI Assistant</span></strong>
+        <button class="btn btn-secondary" id="chat-close" aria-label="Close Assistant Panel"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="ai-assistant-body" id="chat-messages">
+        <!-- Dialog messages appended by script -->
+      </div>
+
+      <form class="ai-assistant-input-area" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Ask AI: 'Show gate status'..." autocomplete="off" aria-label="Operational search input">
+        <button type="submit" class="btn" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
