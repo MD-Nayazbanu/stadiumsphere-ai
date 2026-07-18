@@ -91,16 +91,16 @@
 
         <div class="nav-menu">
           <a href="#dashboard" class="nav-link active"><i class="fas fa-columns"></i> <span data-i18n="match_center">Dashboard</span></a>
-          <a href="#navigator" class="nav-link"><i class="fas fa-route"></i> <span data-i18n="navigator">Navigation</span></a>
-          <a href="#crowd" class="nav-link"><i class="fas fa-chart-area"></i> <span data-i18n="crowd_intel">Crowd</span></a>
-          <a href="#transport" class="nav-link"><i class="fas fa-bus"></i> <span data-i18n="transport">Transportation</span></a>
+          <a href="#operations" class="nav-link"><i class="fas fa-shield-alt"></i> <span data-i18n="command_center">Command Center</span></a>
+          <a href="#navigator" class="nav-link"><i class="fas fa-route"></i> <span data-i18n="navigator">AI Navigator</span></a>
+          <a href="#crowd" class="nav-link"><i class="fas fa-chart-area"></i> <span data-i18n="crowd_intel">Crowd Intel</span></a>
+          <a href="#transport" class="nav-link"><i class="fas fa-bus"></i> <span data-i18n="transport">Transit Control</span></a>
+          <a href="#volunteer" class="nav-link"><i class="fas fa-clipboard-list"></i> <span data-i18n="volunteer">Volunteer Ops</span></a>
           <a href="#accessibility" class="nav-link"><i class="fas fa-wheelchair"></i> <span data-i18n="accessibility">Accessibility</span></a>
           <a href="#sustainability" class="nav-link"><i class="fas fa-leaf"></i> <span data-i18n="sustainability">Sustainability</span></a>
+          <a href="#fan" class="nav-link"><i class="fas fa-hamburger"></i> <span data-i18n="fan_planner">Fan Experience</span></a>
           <a href="#emergency" class="nav-link"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="emergency">Emergency</span></a>
-          <a href="#chat-widget" class="nav-link"><i class="fas fa-brain"></i> <span>AI Assistant</span></a>
-          <a href="#diagnostics" class="nav-link"><i class="fas fa-chart-line"></i> <span>Analytics</span></a>
           <a href="#diagnostics" class="nav-link"><i class="fas fa-stethoscope"></i> <span data-i18n="diagnostics">Diagnostics</span></a>
-          <a href="#accessibility" class="nav-link"><i class="fas fa-sliders-h"></i> <span>Settings</span></a>
         </div>
 
         <div class="app-info">
@@ -164,10 +164,10 @@
       <a href="#emergency" class="mobile-nav-link"><i class="fas fa-exclamation-triangle"></i><span>Alerts</span></a>
     </nav>
 
-    <div class="ai-assistant-widget" id="chat-widget" role="region" aria-label="AI Decision Assistant Widget">
-      <div class="ai-assistant-header" id="chat-toggle">
+    <div class="ai-assistant-widget chat-open" id="chat-widget" role="dialog" aria-label="AI Decision Assistant Widget" aria-modal="false" aria-hidden="false">
+      <div class="ai-assistant-header" id="chat-toggle" tabindex="0" role="button" aria-label="Toggle AI Assistant panel">
         <strong><i class="fas fa-brain"></i> <span data-i18n="chat_title">AI Assistant</span></strong>
-        <button class="btn btn-secondary" id="chat-close" aria-label="Close Assistant Panel"><i class="fas fa-times"></i></button>
+        <button class="btn btn-secondary" id="chat-close" aria-label="Close Assistant Panel" type="button"><i class="fas fa-times"></i></button>
       </div>
 
       <div class="ai-assistant-body" id="chat-messages">
@@ -179,6 +179,10 @@
         <button type="submit" class="btn" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
       </form>
     </div>
+
+    <button class="ai-assistant-launcher" id="chat-launcher" type="button" aria-label="Open AI Assistant" aria-expanded="true">
+      <i class="fas fa-robot"></i>
+    </button>
   </div>
 
   <script type="module" src="./app.js"></script>

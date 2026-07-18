@@ -6,6 +6,27 @@ import { STATE } from '../js/state.js';
 import { CONSTANTS } from '../js/constants.js';
 import { $, escapeHTML } from '../js/utils.js';
 
+/**
+ * Normalizes accessibility theme, font, and motion selections into a deterministic class list.
+ * @param {string} themeName - Theme identifier.
+ * @param {string} fontScale - Font scale identifier.
+ * @param {string} motionStyle - Motion preference identifier.
+ * @returns {Array<string>} CSS class names for the current accessibility state.
+ */
+export function buildAccessibilityClassList(themeName = 'dark', fontScale = 'normal', motionStyle = 'normal') {
+  const classes = [];
+  if (themeName && themeName !== 'dark') {
+    classes.push(`theme-${themeName}`);
+  }
+  if (fontScale) {
+    classes.push(`font-${fontScale}`);
+  }
+  if (motionStyle === 'reduced') {
+    classes.push('reduced-motion');
+  }
+  return classes;
+}
+
 export const ACCESSIBILITY = {
   /**
    * Subscribes listeners to theme state and triggers layout updates.
@@ -144,6 +165,7 @@ export const ACCESSIBILITY = {
    * @param {string} themeName - Theme class key.
    */
   applyTheme(themeName) {
+    if (typeof document === 'undefined' || !document.body) return;
     document.body.classList.remove('theme-light', 'theme-high-contrast', 'theme-colorblind');
     if (themeName !== 'dark') {
       document.body.classList.add(`theme-${themeName}`);
@@ -155,6 +177,7 @@ export const ACCESSIBILITY = {
    * @param {string} fontScale - Font style class.
    */
   applyFontSize(fontScale) {
+    if (typeof document === 'undefined' || !document.body) return;
     document.body.classList.remove('font-normal', 'font-large', 'font-xlarge');
     document.body.classList.add(`font-${fontScale}`);
   },
@@ -164,6 +187,7 @@ export const ACCESSIBILITY = {
    * @param {string} motionStyle - Mode choice.
    */
   applyMotion(motionStyle) {
+    if (typeof document === 'undefined' || !document.body) return;
     if (motionStyle === 'reduced') {
       document.body.classList.add('reduced-motion');
     } else {

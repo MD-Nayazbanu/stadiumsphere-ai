@@ -47,17 +47,23 @@ export const VOLUNTEER = {
     });
 
     container.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
-        <div>
-          <h1>Volunteer AI SOP Assistant</h1>
-          <p style="color:var(--text-secondary); font-size:0.95rem;">Generate and execute Standard Operating Procedures (SOPs) based on live emergencies</p>
+      <div class="card" style="background:linear-gradient(135deg, rgba(16, 185, 129, 0.07), rgba(255,255,255,1)); border-left:4px solid var(--accent-color);">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Volunteer Command</p>
+            <h2 style="margin-top:0.25rem;">Volunteer AI SOP Assistant</h2>
+            <p style="color:var(--text-secondary); margin-top:0.3rem;">Generate and execute Standard Operating Procedures (SOPs) based on live emergencies.</p>
+          </div>
+          <span class="status-badge status-success"><i class="fas fa-clipboard-list"></i> Ready</span>
         </div>
       </div>
 
-      <div class="dashboard-split" style="grid-template-columns: 1fr 2fr;">
-        <!-- Selector List -->
+      <div class="dashboard-grid" style="grid-template-columns: 1fr 2fr;">
         <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
-          <h2><i class="fas fa-list-ul" style="color:var(--accent-color);"></i> Drill Templates</h2>
+          <div class="section-header">
+            <h2><i class="fas fa-list-ul" style="color:var(--accent-color);"></i> Drill Templates</h2>
+            <span class="status-badge status-online">Select</span>
+          </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
             <button class="btn btn-secondary btn-sop-select ${targetSopKey === 'lost_child' ? 'active' : ''}" style="width:100%; text-align:left;" data-sop="lost_child">Lost Child (SOP-011)</button>
             <button class="btn btn-secondary btn-sop-select ${targetSopKey === 'medical_emergency' ? 'active' : ''}" style="width:100%; text-align:left;" data-sop="medical_emergency">Medical Distress (SOP-024)</button>
@@ -67,7 +73,6 @@ export const VOLUNTEER = {
           </div>
         </div>
 
-        <!-- Checklist Execution Board -->
         <div class="card" style="display:flex; flex-direction:column; gap:1.2rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
             <div>

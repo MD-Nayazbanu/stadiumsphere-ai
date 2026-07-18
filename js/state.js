@@ -19,7 +19,7 @@ class StateStore {
       incidents: [],
       sustainability: JSON.parse(JSON.stringify(CONSTANTS.SUSTAINABILITY_KPI)),
       syncStatus: 'synced',
-      connectionStatus: navigator.onLine ? 'online' : 'offline',
+      connectionStatus: typeof navigator !== 'undefined' && navigator.onLine ? 'online' : 'offline',
       lastSync: new Date().toLocaleTimeString(),
       recommendations: []
     };

@@ -1,8 +1,9 @@
 /**
- * @fileoverview Application-wide constants, multi-lingual dictionaries, and simulated static metadata.
+ * @fileoverview Application-wide constants, multi-lingual dictionaries, and simulated static metadata for FIFA World Cup 2026.
  */
 
 export const CONSTANTS = {
+  /** @type {Object<string, string>} */
   LANGUAGES: {
     en: 'English',
     es: 'Español',
@@ -12,22 +13,21 @@ export const CONSTANTS = {
     pt: 'Português'
   },
 
-  // Localization Dictionary
+  /** @type {Object<string, Object<string, string>>} */
   TRANSLATIONS: {
     en: {
       title: 'StadiumSphere AI',
       subtitle: 'Smart Stadium & Tournament Operations Platform',
-      match_center: 'Match Center',
-      crowd_intel: 'Crowd Intelligence',
-      command_center: 'Command Center',
+      match_center: 'Dashboard',
       navigator: 'AI Navigator',
-      accessibility: 'Accessibility Companion',
-      volunteer: 'Volunteer Assistant',
-      transport: 'Transport Planner',
+      crowd_intel: 'Crowd Intel',
+      transport: 'Transport Control',
+      volunteer: 'Volunteer Ops',
+      accessibility: 'Accessibility',
       sustainability: 'Sustainability',
-      emergency: 'Emergency Decision Center',
-      diagnostics: 'Diagnostics & Health',
-      fan_planner: 'Fan Itinerary',
+      fan_planner: 'Fan Experience',
+      emergency: 'Emergency Response',
+      diagnostics: 'Diagnostics',
       chat_title: 'AI Decision Assistant',
       active_scenario: 'Active Scenario',
       apply_scenario: 'Trigger Scenario',
@@ -36,7 +36,7 @@ export const CONSTANTS = {
       sync_success: 'Synced with Cloud',
       emergency_alert: 'EMERGENCY ACTION REQUIRED',
       carbon_emissions: 'Carbon footprint (CO2)',
-      walking: 'Walking',
+      walking: 'Walking Path',
       metro: 'Metro Line 1',
       bus: 'Shuttle Bus B',
       taxi: 'Taxi / Rideshare',
@@ -46,7 +46,7 @@ export const CONSTANTS = {
       risk_score: 'Crowd Risk Score',
       sop_title: 'Standard Operating Procedure (SOP)',
       system_health: 'System Health',
-      diagnostics_run: 'Run 40-Check Audit',
+      diagnostics_run: 'Run 100-Check Audit',
       risk_low: 'Low Risk',
       risk_medium: 'Moderate Risk',
       risk_high: 'Critical Congestion'
@@ -54,36 +54,35 @@ export const CONSTANTS = {
     es: {
       title: 'StadiumSphere AI',
       subtitle: 'Plataforma Inteligente de Operaciones y Estadios',
-      match_center: 'Centro de Partido',
-      crowd_intel: 'Inteligencia de Multitudes',
-      command_center: 'Centro de Comando',
+      match_center: 'Panel',
       navigator: 'Navegador IA',
-      accessibility: 'Compañero de Accesibilidad',
-      volunteer: 'Asistente de Voluntarios',
-      transport: 'Planificador de Transporte',
+      crowd_intel: 'Multitudes',
+      transport: 'Transporte',
+      volunteer: 'Voluntarios',
+      accessibility: 'Accesibilidad',
       sustainability: 'Sostenibilidad',
-      emergency: 'Centro de Decisiones de Emergencia',
-      diagnostics: 'Diagnóstico y Salud',
-      fan_planner: 'Itinerario del Fan',
-      chat_title: 'Asistente de Decisiones IA',
+      fan_planner: 'Supporter',
+      emergency: 'Emergencias',
+      diagnostics: 'Diagnóstico',
+      chat_title: 'Asistente IA',
       active_scenario: 'Escenario Activo',
       apply_scenario: 'Activar Escenario',
       status_online: 'Conectado',
       status_offline: 'Modo Offline',
-      sync_success: 'Sincronizado con la Nube',
+      sync_success: 'Sincronizado',
       emergency_alert: 'ACCION DE EMERGENCIA REQUERIDA',
       carbon_emissions: 'Huella de carbono (CO2)',
       walking: 'Caminando',
       metro: 'Línea 1 del Metro',
-      bus: 'Autobús Lanzadera B',
-      taxi: 'Taxi / Auto compartido',
+      bus: 'Autobús B',
+      taxi: 'Taxi / Rideshare',
       gates: 'Puertas',
       seats: 'Asientos',
       capacity: 'Capacidad',
-      risk_score: 'Puntuación de Riesgo',
-      sop_title: 'Procedimiento Operativo Estándar (SOP)',
+      risk_score: 'Riesgo de Multitudes',
+      sop_title: 'Procedimiento Operativo (SOP)',
       system_health: 'Salud del Sistema',
-      diagnostics_run: 'Ejecutar Auditoría de 40 Puntos',
+      diagnostics_run: 'Auditoría de 100 Puntos',
       risk_low: 'Riesgo Bajo',
       risk_medium: 'Riesgo Moderado',
       risk_high: 'Congestión Crítica'
@@ -91,23 +90,22 @@ export const CONSTANTS = {
     fr: {
       title: 'StadiumSphere AI',
       subtitle: 'Plateforme Intelligente d\'Opérations du Stade',
-      match_center: 'Centre de Match',
-      crowd_intel: 'Intelligence de Foule',
-      command_center: 'Centre de Commandement',
+      match_center: 'Tableau',
       navigator: 'Navigateur IA',
-      accessibility: 'Compagnon d\'Accessibilité',
-      volunteer: 'Assistant Volontaire',
-      transport: 'Planificateur de Transport',
+      crowd_intel: 'Foules',
+      transport: 'Transports',
+      volunteer: 'Volontaires',
+      accessibility: 'Accessibilité',
       sustainability: 'Durabilité',
-      emergency: 'Centre de Décision d\'Urgence',
-      diagnostics: 'Diagnostics et Santé',
-      fan_planner: 'Itinéraire du Supporter',
-      chat_title: 'Assistant Décisionnel IA',
+      fan_planner: 'Supporter',
+      emergency: 'Urgences',
+      diagnostics: 'Diagnostics',
+      chat_title: 'Assistant IA',
       active_scenario: 'Scénario Actif',
-      apply_scenario: 'Déclencher le Scénario',
+      apply_scenario: 'Déclencher Scénario',
       status_online: 'Connecté',
-      status_offline: 'Mode Hors-ligne',
-      sync_success: 'Synchronisé avec Cloud',
+      status_offline: 'Hors-ligne',
+      sync_success: 'Synchronisé',
       emergency_alert: 'ACTION D\'URGENCE REQUISE',
       carbon_emissions: 'Empreinte carbone (CO2)',
       walking: 'Marche',
@@ -117,10 +115,10 @@ export const CONSTANTS = {
       gates: 'Portes',
       seats: 'Sièges',
       capacity: 'Capacité',
-      risk_score: 'Score de Risque de Foule',
-      sop_title: 'Procédure Opérationnelle Normalisée (SOP)',
+      risk_score: 'Risque de Foule',
+      sop_title: 'Procédure (SOP)',
       system_health: 'Santé Système',
-      diagnostics_run: 'Exécuter l\'audit de 40 points',
+      diagnostics_run: 'Audit de 100 points',
       risk_low: 'Risque Faible',
       risk_medium: 'Risque Modéré',
       risk_high: 'Congestion Critique'
@@ -128,23 +126,22 @@ export const CONSTANTS = {
     ar: {
       title: 'StadiumSphere AI',
       subtitle: 'منصة الذكاء الاصطناعي لإدارة الملاعب والبطولات',
-      match_center: 'مركز المباراة',
-      crowd_intel: 'ذكاء الحشود',
-      command_center: 'مركز العمليات',
+      match_center: 'اللوحة الرئيسي',
       navigator: 'ملاحة الذكاء الاصطناعي',
-      accessibility: 'مساعد ذوي الاحتياجات',
-      volunteer: 'مساعد المتطوعين',
-      transport: 'مخطط النقل',
+      crowd_intel: 'إدارة الحشود',
+      transport: 'التحكم في النقل',
+      volunteer: 'شؤون المتطوعين',
+      accessibility: 'سهولة الوصول',
       sustainability: 'الاستدامة',
-      emergency: 'مركز قرارات الطوارئ',
-      diagnostics: 'التشخيص والصحة',
-      fan_planner: 'مسار المشجع',
-      chat_title: 'مساعد اتخاذ القرار بالذكاء الاصطناعي',
+      fan_planner: 'منطقة المشجعين',
+      emergency: 'الاستجابة للطوارئ',
+      diagnostics: 'نظام التشخيص',
+      chat_title: 'مساعد القرار بالذكاء الاصطناعي',
       active_scenario: 'السيناريو النشط',
       apply_scenario: 'تفعيل السيناريو',
       status_online: 'متصل بالشبكة',
       status_offline: 'وضع العمل دون اتصال',
-      sync_success: 'تمت المزامنة السحابية',
+      sync_success: 'تمت المزامنة',
       emergency_alert: 'مطلوب اتخاذ إجراء طارئ',
       carbon_emissions: 'البصمة الكربونية (CO2)',
       walking: 'مشياً على الأقدام',
@@ -157,31 +154,30 @@ export const CONSTANTS = {
       risk_score: 'مؤشر خطر الازدحام',
       sop_title: 'إجراءات التشغيل القياسية (SOP)',
       system_health: 'صحة النظام',
-      diagnostics_run: 'تشغيل تدقيق ٤٠ نقطة',
+      diagnostics_run: 'تشغيل تدقيق ١٠٠ نقطة',
       risk_low: 'خطر منخفض',
       risk_medium: 'خطر متوسط',
-      risk_high: 'ازدحام حرج'
+      risk_high: 'ازدحam حرج'
     },
     hi: {
       title: 'StadiumSphere AI',
       subtitle: 'स्मार्ट स्टेडियम और टूर्नामेंट ऑपरेशंस प्लेटफॉर्म',
-      match_center: 'मैच सेंटर',
-      crowd_intel: 'भीड़ खुफिया',
-      command_center: 'कमांड सेंटर',
+      match_center: 'डैशबोर्ड',
       navigator: 'एआई नेविगेटर',
-      accessibility: 'सुगमता साथी',
-      volunteer: 'स्वयंसेवक सहायक',
-      transport: 'परिवहन योजनाकार',
+      crowd_intel: 'भीड़ नियंत्रण',
+      transport: 'परिवहन नियंत्रण',
+      volunteer: 'स्वयंसेवक कार्य',
+      accessibility: 'सुगमता सेवाएँ',
       sustainability: 'सस्टेनेबिलिटी',
-      emergency: 'आपातकालीन निर्णय केंद्र',
-      diagnostics: 'सिस्टम डायग्नोस्टिक्स',
-      fan_planner: 'प्रशंसक यात्रा कार्यक्रम',
+      fan_planner: 'प्रशंसक कॉर्नर',
+      emergency: 'आपातकालीन प्रतिक्रिया',
+      diagnostics: 'डायग्नोस्टिक्स',
       chat_title: 'एआई निर्णय सहायक',
       active_scenario: 'सक्रिय परिदृश्य',
       apply_scenario: 'परिदृश्य सक्रिय करें',
       status_online: 'ऑनलाइन कनेक्टेड',
       status_offline: 'ऑफ़लाइन मोड',
-      sync_success: 'क्लाउड सिंक पूरा हुआ',
+      sync_success: 'सिंक पूरा हुआ',
       emergency_alert: 'तत्काल आपातकालीन कार्रवाई आवश्यक',
       carbon_emissions: 'कार्बन पदचिह्न (CO2)',
       walking: 'पैदल मार्ग',
@@ -194,7 +190,7 @@ export const CONSTANTS = {
       risk_score: 'भीड़ जोखिम स्कोर',
       sop_title: 'मानक संचालन प्रक्रिया (SOP)',
       system_health: 'सिस्टम स्वास्थ्य',
-      diagnostics_run: '40-जांच ऑडिट चलाएं',
+      diagnostics_run: '100-जांच ऑडिट चलाएं',
       risk_low: 'कम जोखिम',
       risk_medium: 'मध्यम जोखिम',
       risk_high: 'गंभीर भीड़'
@@ -202,50 +198,51 @@ export const CONSTANTS = {
     pt: {
       title: 'StadiumSphere AI',
       subtitle: 'Plataforma Inteligente de Operações e Estádios GenAI',
-      match_center: 'Central da Partida',
-      crowd_intel: 'Inteligência de Público',
-      command_center: 'Centro de Operações',
+      match_center: 'Dashboard',
       navigator: 'Navegador IA',
-      accessibility: 'Assistente de Acessibilidade',
-      volunteer: 'Ajudante Voluntário',
-      transport: 'Planejador de Transporte',
+      crowd_intel: 'Controle de Público',
+      transport: 'Controle de Trânsito',
+      volunteer: 'Voluntários',
+      accessibility: 'Acessibilidade',
       sustainability: 'Sustentabilidade',
-      emergency: 'Centro de Emergências',
-      diagnostics: 'Diagnósticos e Saúde',
-      fan_planner: 'Itinerário do Torcedor',
-      chat_title: 'Assistente de Decisão IA',
+      fan_planner: 'Área do Torcedor',
+      emergency: 'Emergências',
+      diagnostics: 'Diagnósticos',
+      chat_title: 'Assistente IA',
       active_scenario: 'Cenário Ativo',
       apply_scenario: 'Disparar Cenário',
       status_online: 'Conectado',
       status_offline: 'Modo Offline',
-      sync_success: 'Sincronizado com a Nuvem',
+      sync_success: 'Sincronizado',
       emergency_alert: 'AÇÃO DE EMERGÊNCIA NECESSÁRIA',
       carbon_emissions: 'Pegada de carbono (CO2)',
       walking: 'A pé',
       metro: 'Metrô Linha 1',
-      bus: 'Ônibus Circular B',
+      bus: 'Ônibus B',
       taxi: 'Táxi / Rideshare',
       gates: 'Portões',
       seats: 'Assentos',
       capacity: 'Capacidade',
-      risk_score: 'Score de Risco de Público',
-      sop_title: 'Procedimento Operacional Padrão (SOP)',
+      risk_score: 'Score de Público',
+      sop_title: 'Procedimento Padrão (SOP)',
       system_health: 'Saúde do Sistema',
-      diagnostics_run: 'Executar Auditoria de 40 Pontos',
+      diagnostics_run: 'Executar Auditoria de 100 Pontos',
       risk_low: 'Baixo Risco',
       risk_medium: 'Risco Moderado',
       risk_high: 'Congestionamento Crítico'
     }
   },
 
-  // Static Data lists
+  /** @type {Array<Object>} */
   STADIUM_GATES: [
-    { id: 'A', status: 'open', congestion: 0.25, name: 'Gate A - North Access', coords: { x: 300, y: 70 }, accessible: true },
-    { id: 'B', status: 'open', congestion: 0.45, name: 'Gate B - East Access', coords: { x: 530, y: 220 }, accessible: true },
-    { id: 'C', status: 'open', congestion: 0.85, name: 'Gate C - South Access', coords: { x: 300, y: 370 }, accessible: false },
-    { id: 'D', status: 'open', congestion: 0.15, name: 'Gate D - West Access', coords: { x: 70, y: 220 }, accessible: true }
+    { id: 'A', status: 'open', congestion: 0.25, name: 'Gate A - North Ingress', coords: { x: 300, y: 70 }, accessible: true, spectators: 18245 },
+    { id: 'B', status: 'open', congestion: 0.45, name: 'Gate B - East Concourse', coords: { x: 530, y: 200 }, accessible: true, spectators: 22430 },
+    { id: 'C', status: 'open', congestion: 0.85, name: 'Gate C - South Ingress', coords: { x: 300, y: 330 }, accessible: false, spectators: 26800 },
+    { id: 'D', status: 'open', congestion: 0.15, name: 'Gate D - West Access', coords: { x: 70, y: 200 }, accessible: true, spectators: 12150 },
+    { id: 'E', status: 'open', congestion: 0.30, name: 'Gate E - VIP & Media', coords: { x: 450, y: 70 }, accessible: true, spectators: 3420 }
   ],
 
+  /** @type {Array<Object>} */
   SEAT_SECTORS: [
     { id: 'N', name: 'North Stand', startGate: 'A', capacity: 18000, occupancy: 12400 },
     { id: 'E', name: 'East Stand', startGate: 'B', capacity: 22000, occupancy: 18500 },
@@ -253,6 +250,7 @@ export const CONSTANTS = {
     { id: 'W', name: 'West Stand', startGate: 'D', capacity: 15000, occupancy: 8700 }
   ],
 
+  /** @type {Array<Object>} */
   TRANSPORT_OPTIONS: [
     { type: 'metro', name: 'Metro Line 1 (Stadium Central)', timeMin: 12, costUsd: 2.50, emissionsKg: 0.12, status: 'normal' },
     { type: 'bus', name: 'Shuttle Bus B (Downtown Link)', timeMin: 22, costUsd: 1.00, emissionsKg: 0.35, status: 'normal' },
@@ -260,6 +258,7 @@ export const CONSTANTS = {
     { type: 'walking', name: 'Green Path Pedestrian Route', timeMin: 35, costUsd: 0.00, emissionsKg: 0.00, status: 'normal' }
   ],
 
+  /** @type {Array<Object>} */
   ACCESSIBILITY_SPOTS: [
     { type: 'elevator', name: 'North Lift Tower', coords: { x: 270, y: 90 } },
     { type: 'toilet', name: 'Accessible Restroom Section E', coords: { x: 450, y: 210 } },
@@ -267,6 +266,7 @@ export const CONSTANTS = {
     { type: 'medical', name: 'First Aid Station Gate A', coords: { x: 320, y: 90 } }
   ],
 
+  /** @type {Object} */
   SUSTAINABILITY_KPI: {
     electricity_kwh: 84300,
     electricity_saved_pct: 18.4,
@@ -277,6 +277,7 @@ export const CONSTANTS = {
     carbon_offset_kg: 8400
   },
 
+  /** @type {Object} */
   MOCK_MATCH: {
     home: 'USA',
     away: 'England',
@@ -287,31 +288,32 @@ export const CONSTANTS = {
     status: 'Upcoming'
   },
 
+  /** @type {Object<string, Object>} */
   SOP_TEMPLATES: {
     lost_child: {
-      title: 'Lost Child (SOP-011)',
+      title: 'Lost Child Protocol (SOP-011)',
       priority: 'HIGH',
       steps: [
-        '1. Secure the immediate area and obtain description (age, clothing, name).',
+        '1. Secure the immediate area and obtain physical description (age, clothing, name).',
         '2. Report details to Operations Command Center and Area Supervisor.',
-        '3. Broadcast description secretly to all stewards in the matching sector.',
-        '4. Station a volunteer at nearby gates (A-D) to monitor exits.',
-        '5. Accompany parent to the Information Center at Gate A. Do NOT make public announcements immediately unless directed.'
+        '3. Broadcast description securely to all stewards in the matching sector.',
+        '4. Station a volunteer at nearby gates (A-E) to monitor exits.',
+        '5. Accompany parent to the Information Center at Gate A. Do NOT make public announcements immediately.'
       ]
     },
     medical_emergency: {
-      title: 'Medical Emergency (SOP-024)',
+      title: 'Medical Emergency Protocol (SOP-024)',
       priority: 'CRITICAL',
       steps: [
         '1. Stay calm. Check scene safety, approach the individual.',
         '2. Signal nearest Red Cross volunteer or deploy First-aid staff immediately.',
-        '3. Contact Command Center with exact quadrant details (e.g. Sector N, Row 14, Seat 22).',
+        '3. Contact Command Center with quadrant details (e.g. Sector N, Row 12, Seat 15).',
         '4. Clear space around patient to allow medical access and maintain privacy.',
         '5. Guide the stretcher team along the designated mobility/accessible route.'
       ]
     },
     power_failure: {
-      title: 'Partial Power Failure (SOP-044)',
+      title: 'Partial Power Failure Protocol (SOP-044)',
       priority: 'CRITICAL',
       steps: [
         '1. Keep crowd calm. Direct fans to stay in their seats.',
@@ -321,17 +323,17 @@ export const CONSTANTS = {
       ]
     },
     crowd_surge: {
-      title: 'Crowd Surge at Gates (SOP-072)',
+      title: 'Crowd Surge at Gates Protocol (SOP-072)',
       priority: 'HIGH',
       steps: [
         '1. Immediately slow down entry turnstiles to throttle incoming flow.',
         '2. Deploy barrier controls (zebra queues) to split crowds.',
         '3. Instruct volunteers to redirect arrivals to adjacent lower-congestion gates.',
-        '4. Play audio broadcasts asking fans to step back and proceed patiently.'
+        '4. Play audio broadcasts asking fans to step back and proceed transitionally.'
       ]
     },
     fire: {
-      title: 'Fire/Smoke Incident (SOP-099)',
+      title: 'Fire/Smoke Incident Protocol (SOP-099)',
       priority: 'CRITICAL',
       steps: [
         '1. Locate the nearest fire extinguisher for minor containment if safe.',
@@ -342,7 +344,7 @@ export const CONSTANTS = {
       ]
     },
     security_incident: {
-      title: 'Security Incident / Altercation (SOP-031)',
+      title: 'Security Incident / Altercation Protocol (SOP-031)',
       priority: 'HIGH',
       steps: [
         '1. Do NOT physically intervene alone. Maintain safe distance.',
@@ -352,7 +354,7 @@ export const CONSTANTS = {
       ]
     },
     suspicious_activity: {
-      title: 'Suspicious Package or Activity (SOP-053)',
+      title: 'Suspicious Package Protocol (SOP-053)',
       priority: 'HIGH',
       steps: [
         '1. Under no circumstances touch or move any unattended bags/packages.',
@@ -361,5 +363,84 @@ export const CONSTANTS = {
         '4. Stand by to direct crowd flow if sector evacuations are initialized.'
       ]
     }
-  }
+  },
+
+  /** @type {Array<Object>} */
+  OPERATIONS_WORKFLOWS: [
+    { title: 'AI Volunteer Dispatch', detail: 'Roster density adjusted at Gate A and Gate C.', priority: 'HIGH' },
+    { title: 'Lost & Found Assistant', detail: 'Mobile scanning of RFID-tagged guest items.', priority: 'MEDIUM' },
+    { title: 'VIP Route Planner', detail: 'Dedicated ingress lanes active on Gate E.', priority: 'HIGH' },
+    { title: 'Weather Response Center', detail: 'Adjusting structural drainage and roof status.', priority: 'MEDIUM' }
+  ],
+
+  /** @type {Object} */
+  WEATHER_FORECAST: {
+    summary: 'High humidity with potential storm cells',
+    tempC: 24,
+    humidity: 71,
+    windKph: 28,
+    rainProbability: 0.32
+  },
+
+  /** @type {Object} */
+  STAFFING_SUMMARY: {
+    volunteersAvailable: 42,
+    volunteersAssigned: 118,
+    medicalTeamsActive: 7,
+    securityTeamsActive: 11
+  },
+
+  /** @type {Array<string>} */
+  AI_COMMAND_INSIGHTS: [
+    'AI predicts Gate C will exceed safe density within 14 minutes.',
+    'Recommend redirecting spectators toward Gate D to minimize bottleneck wait times.',
+    'Heavy rain expected after 8:15 PM; increase metro shuttle frequency by 20%.',
+    'Deploy 4 additional volunteers to the West stand concourse entrance.',
+    'Restroom N-1 at 85% capacity. Redirect fans to North Concourse block N-3.'
+  ],
+
+  /** @type {Array<Object>} */
+  MATCH_TIMELINE: [
+    { time: '17:00', title: 'Stadium Gates Open for Public Ingress', badgeText: 'Ingress Started', badgeClass: 'online' },
+    { time: '18:30', title: 'Team Warm-ups & Pitch Inspection', badgeText: 'On Schedule', badgeClass: 'success' },
+    { time: '19:40', title: 'Opening Flag Ceremony & Anthems', badgeText: 'Ceremonial', badgeClass: 'online' },
+    { time: '20:00', title: 'Match Kickoff: USA vs England', badgeText: 'LIVE MATCH', badgeClass: 'emergency' },
+    { time: '20:45', title: 'Halftime Show & Concession Peak', badgeText: 'High Demand', badgeClass: 'warning' },
+    { time: '21:00', title: 'Second Half Starts', badgeText: 'Second Half', badgeClass: 'emergency' },
+    { time: '21:50', title: 'Final Whistle & Egress Operations', badgeText: 'Egress Phase', badgeClass: 'warning' }
+  ],
+
+  /** @type {Array<Object>} */
+  LOST_FOUND_ITEMS: [
+    { id: 'LF-302', item: 'RFID Fan Pass Wallet', lostLoc: 'Sector E - Row 21', status: 'Claimed', volunteerId: 'VOL-421' },
+    { id: 'LF-303', item: 'iPhone 15 Pro Max', lostLoc: 'Stand N - Concourse Kiosk', status: 'Located', volunteerId: 'VOL-084' },
+    { id: 'LF-304', item: 'England Supporter Scarf', lostLoc: 'Gate C Turnstiles', status: 'Pending', volunteerId: 'VOL-117' }
+  ],
+
+  /** @type {Array<Object>} */
+  CONCESSION_WAIT_TIMES: [
+    { name: 'Stand N-12 (North)', queueLength: 32, avgWaitMin: 14, items: 'Burgers, Sodas', risk: 'Medium' },
+    { name: 'Stand E-4 (East)', queueLength: 48, avgWaitMin: 22, items: 'Tacos, Nachos', risk: 'High' },
+    { name: 'Stand W-8 (West)', queueLength: 12, avgWaitMin: 5, items: 'Hot Dogs, Beer', risk: 'Low' },
+    { name: 'Stand S-2 (South)', queueLength: 54, avgWaitMin: 26, items: 'Pizza, Soft Drinks', risk: 'High' },
+    { name: 'VIP Lounge (Club)', queueLength: 4, avgWaitMin: 2, items: 'Premium Selection', risk: 'Low' }
+  ],
+
+  /** @type {Array<Object>} */
+  RESTROOM_OCCUPANCIES: [
+    { id: 'WC-N1', location: 'North Concourse 1', gender: 'All-Gender', capacity: 15, currentOccupants: 12, loadPct: 80, status: 'warning' },
+    { id: 'WC-E2', location: 'East Concourse 2', gender: 'Female', capacity: 20, currentOccupants: 19, loadPct: 95, status: 'emergency' },
+    { id: 'WC-S1', location: 'South Concourse 1', gender: 'Male', capacity: 20, currentOccupants: 16, loadPct: 80, status: 'warning' },
+    { id: 'WC-W3', location: 'West Concourse 3', gender: 'All-Gender', capacity: 15, currentOccupants: 3, loadPct: 20, status: 'success' }
+  ],
+
+  /** @type {Array<Object>} */
+  PARKING_DECK_STATUS: [
+    { lot: 'Deck A (North)', capacity: 4500, occupied: 4320, loadPct: 96, waitTimeMin: 18, status: 'emergency' },
+    { lot: 'Deck B (East)', capacity: 5000, occupied: 4100, loadPct: 82, waitTimeMin: 11, status: 'warning' },
+    { lot: 'Deck C (South)', capacity: 3500, occupied: 1200, loadPct: 34, waitTimeMin: 2, status: 'success' },
+    { lot: 'Deck D (West)', capacity: 4000, occupied: 3600, loadPct: 90, waitTimeMin: 14, status: 'emergency' }
+  ]
 };
+
+export default CONSTANTS;

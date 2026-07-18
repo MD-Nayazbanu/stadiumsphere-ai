@@ -25,6 +25,9 @@ import { DIAGNOSTICS } from './modules/diagnostics.js';
 
 import { AI_ASSISTANT } from './assistant/assistant.js';
 
+const CHAT_OPEN_CLASS = 'chat-open';
+const CHAT_CLOSED_CLASS = 'chat-closed';
+
 /**
  * Initializes and wires the application layout.
  */
@@ -76,6 +79,9 @@ function renderView(viewId, moduleObj) {
       moduleObj.init();
     }
     moduleObj.render();
+    
+    // Enforce instant dynamic translation
+    MULTILINGUAL.translateDOM(target);
   }
 }
 
@@ -118,8 +124,8 @@ function setupGlobalEvents() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       const chat = $('#chat-widget');
-      if (chat && chat.style.height === '400px') {
-        toggleChat(false);
+      if (chat && chat.classList.contains(CHAT_OPEN_CLASS)) {
+        setChatState(false, { focusLauncher: true });
       }
     }
   });
@@ -132,19 +138,32 @@ function setupChatWidget() {
   const chat = $('#chat-widget');
   const chatToggle = $('#chat-toggle');
   const closeChat = $('#chat-close');
+  const launcher = $('#chat-launcher');
   const form = $('#chat-form');
   const input = $('#chat-input');
   const messages = $('#chat-messages');
 
-  if (!chat || !chatToggle || !closeChat || !form || !input || !messages) return;
+  if (!chat || !chatToggle || !closeChat || !launcher || !form || !input || !messages) return;
 
-  chatToggle.addEventListener('click', () => {
-    const active = chat.style.height === '400px';
-    toggleChat(!active);
+  chatToggle.addEventListener('click', (event) => {
+    if (event.target.closest('button')) return;
+    setChatState(!chat.classList.contains(CHAT_OPEN_CLASS), { focusInput: true });
   });
 
-  closeChat.addEventListener('click', () => {
-    toggleChat(false);
+  closeChat.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setChatState(false, { focusLauncher: true });
+  });
+
+  launcher.addEventListener('click', () => {
+    setChatState(true, { focusInput: true });
+  });
+
+  launcher.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setChatState(true, { focusInput: true });
+    }
   });
 
   form.addEventListener('submit', (e) => {
@@ -152,29 +171,45 @@ function setupChatWidget() {
     const txt = input.value.trim();
     if (!txt) return;
 
-    // Append user dialogue box safely
     appendMessage(txt, 'user');
     input.value = '';
 
-    // Simulate AI decision delay
     setTimeout(() => {
       const response = AI_ASSISTANT.processMessage(txt);
       appendMessage(response, 'assistant');
     }, 450);
   });
 
-  // Greet user
+  const initialOpen = STATE.get('assistantOpen') ?? true;
+  setChatState(initialOpen, { focusInput: false, focusLauncher: false });
+
   appendMessage('Welcome to StadiumSphere AI Assistant. How can I assist you with stadium operations or match itinerary?', 'assistant');
 }
 
 /**
- * Sets chat height layouts.
- * @param {boolean} open - Expansion toggle.
+ * Applies the assistant widget open/closed state via CSS classes.
+ * @param {boolean} open - Whether the assistant should be visible and interactive.
+ * @param {Object} [options={}] - Optional focus handling and animation behavior.
  */
-function toggleChat(open) {
+function setChatState(open, options = {}) {
   const chat = $('#chat-widget');
-  if (!chat) return;
-  chat.style.height = open ? '400px' : '45px';
+  const launcher = $('#chat-launcher');
+  const input = $('#chat-input');
+
+  if (!chat || !launcher) return;
+
+  chat.classList.toggle(CHAT_OPEN_CLASS, open);
+  chat.classList.toggle(CHAT_CLOSED_CLASS, !open);
+  chat.setAttribute('aria-hidden', String(!open));
+  launcher.setAttribute('aria-expanded', String(open));
+  launcher.classList.toggle('is-visible', !open);
+  STATE.set('assistantOpen', open);
+
+  if (open && options.focusInput !== false) {
+    requestAnimationFrame(() => input?.focus());
+  } else if (!open && options.focusLauncher !== false) {
+    requestAnimationFrame(() => launcher.focus());
+  }
 }
 
 /**

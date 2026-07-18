@@ -10,11 +10,12 @@ class FirebaseSyncService {
   constructor() {
     this.db = null;
     this.app = null;
-    this.online = navigator.onLine;
+    this.online = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
-    // Listen for network connectivity status
-    window.addEventListener('online', () => this.handleNetworkChange(true));
-    window.addEventListener('offline', () => this.handleNetworkChange(false));
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', () => this.handleNetworkChange(true));
+      window.addEventListener('offline', () => this.handleNetworkChange(false));
+    }
   }
 
   /**

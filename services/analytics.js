@@ -46,5 +46,7 @@ export const ANALYTICS = {
   }
 };
 
-window.analyticsService = ANALYTICS;
+if (typeof window !== 'undefined') {
+  window.analyticsService = ANALYTICS;
+}
 export default ANALYTICS;
