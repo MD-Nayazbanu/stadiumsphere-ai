@@ -5,6 +5,7 @@
 import { STATE } from '../js/state.js';
 import { CONSTANTS } from '../js/constants.js';
 import { $, escapeHTML } from '../js/utils.js';
+import { generateVolunteerMissions } from '../services/volunteerAI.js';
 
 export const VOLUNTEER = {
   /**
@@ -12,6 +13,7 @@ export const VOLUNTEER = {
    */
   init() {
     STATE.subscribe('activeScenario', () => this.render());
+    STATE.subscribe('volunteerMissions', () => this.renderMissionsPanel());
   },
 
   /**
@@ -20,6 +22,14 @@ export const VOLUNTEER = {
   render() {
     const container = $('#view-volunteer');
     if (!container) return;
+
+    const currentState = {
+      gates: STATE.get('gates'),
+      incidents: STATE.get('incidents'),
+      transport: STATE.get('transport'),
+      activeScenario: STATE.get('activeScenario')
+    };
+    generateVolunteerMissions(currentState);
 
     const activeScenario = STATE.get('activeScenario') || 'none';
     const sops = CONSTANTS.SOP_TEMPLATES;
@@ -93,9 +103,43 @@ export const VOLUNTEER = {
           </div>
         </div>
       </div>
+
+      <div class="card" id="volunteer-missions-panel" style="margin-top:1rem;">
+        <div class="section-header" style="border-bottom:1px solid var(--border-color); padding-bottom:8px; margin-bottom:10px;">
+          <h2><i class="fas fa-brain" style="color:var(--accent-color);"></i> AI-Generated Volunteer Missions</h2>
+          <span class="status-badge status-success">GenAI Dispatch</span>
+        </div>
+        <div id="volunteer-missions-list" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px;"></div>
+      </div>
     `;
 
     this.bindSopEvents();
+    this.renderMissionsPanel();
+  },
+
+  /**
+   * Renders AI-generated volunteer mission cards from state.
+   */
+  renderMissionsPanel() {
+    const list = $('#volunteer-missions-list');
+    if (!list) return;
+
+    const missions = STATE.get('volunteerMissions') || [];
+    if (missions.length === 0) {
+      list.innerHTML = '<p style="color:var(--text-secondary); font-size:0.9rem;">No active missions. Run a scenario simulation to generate AI dispatch tasks.</p>';
+      return;
+    }
+
+    list.innerHTML = missions.map((m) => `
+      <div class="card" style="border-left:4px solid var(--accent-color); padding:12px;">
+        <strong>${escapeHTML(m.title)}</strong>
+        <p style="font-size:0.85rem; margin:6px 0; color:var(--text-secondary);">${escapeHTML(m.reason)}</p>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+          <span class="status-badge">${escapeHTML(m.priority)}</span>
+          <span>${m.estimatedDurationMin} min • ${m.confidencePercent}% confidence</span>
+        </div>
+      </div>
+    `).join('');
   },
 
   /**

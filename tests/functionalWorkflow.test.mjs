@@ -28,11 +28,11 @@ function resetState() {
   STORAGE.remove('diagnostic');
 }
 
-test('AI assistant provides routing guidance for gate congestion', () => {
+test('AI assistant provides routing guidance for gate congestion', async () => {
   resetState();
-  const response = AI_ASSISTANT.processMessage('show gate status');
-  assert.match(response, /\[AI Routing Guidance\]/);
-  assert.match(response, /Gate C/);
+  const response = await AI_ASSISTANT.processMessage('show gate status');
+  assert.match(response.text, /\[AI Routing Guidance\]/);
+  assert.match(response.text, /Gate C/);
 });
 
 test('recommendation engine creates actionable guidance for operations', () => {

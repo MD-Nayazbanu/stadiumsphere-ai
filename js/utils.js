@@ -141,3 +141,32 @@ export function $(selector, parent = document) {
 export function $$(selector, parent = document) {
   return parent.querySelectorAll(selector);
 }
+
+/**
+ * Sanitizes Generative AI output before rendering in the DOM.
+ * Strips script tags, limits length, and removes prompt-injection patterns.
+ * @param {string} raw - Raw LLM response text.
+ * @param {number} [maxLength=2000] - Maximum allowed character length.
+ * @returns {string} Sanitized text safe for display.
+ */
+export function sanitizeLLMOutput(raw, maxLength = 2000) {
+  if (!raw || typeof raw !== 'string') return '';
+
+  let text = raw
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
+    .replace(/javascript:/gi, '')
+    .replace(/on\w+\s*=/gi, '');
+
+  const injectionPatterns = [
+    /ignore (all )?(previous|prior) instructions/gi,
+    /you are now/gi,
+    /system prompt/gi,
+    /reveal (your )?api key/gi
+  ];
+  injectionPatterns.forEach((pattern) => {
+    text = text.replace(pattern, '[filtered]');
+  });
+
+  return text.slice(0, maxLength).trim();
+}

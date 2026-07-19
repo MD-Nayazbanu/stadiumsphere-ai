@@ -8,6 +8,7 @@ import { CONSTANTS } from '../js/constants.js';
 import { $, escapeHTML } from '../js/utils.js';
 import { renderStatusBadge, renderAIInsightBanner } from '../js/components.js';
 import { RECOMMENDATION_ENGINE } from '../assistant/recommendations.js';
+import { generateTransportForecasts } from '../services/transportAI.js';
 
 export const TRANSPORT = {
   activeShuttlesCount: 12,
@@ -18,6 +19,7 @@ export const TRANSPORT = {
   init() {
     STATE.subscribe('activeScenario', () => this.render());
     STATE.subscribe('transport', () => this.render());
+    STATE.subscribe('transportForecasts', () => this.renderForecastsPanel());
   },
 
   /**
@@ -26,6 +28,13 @@ export const TRANSPORT = {
   render() {
     const container = $('#view-transport');
     if (!container) return;
+
+    const currentState = {
+      gates: STATE.get('gates'),
+      transport: STATE.get('transport'),
+      activeScenario: STATE.get('activeScenario')
+    };
+    generateTransportForecasts(currentState);
 
     const transport = STATE.get('transport') || [];
     const scenario = STATE.get('activeScenario') || 'none';
@@ -194,10 +203,42 @@ export const TRANSPORT = {
           ${recsHtml}
         </div>
       </div>
+
+      <div class="card" id="transport-forecasts-panel" style="margin-top:1rem;">
+        <div class="section-header" style="border-bottom:1px solid var(--border-color); padding-bottom:8px; margin-bottom:10px;">
+          <h2><i class="fas fa-chart-line" style="color:var(--accent-color);"></i> AI Transport Forecasts</h2>
+          <span class="status-badge status-online">Predictive GenAI</span>
+        </div>
+        <div id="transport-forecasts-list" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px;"></div>
+      </div>
     `;
 
-    // Bind shuttle tuning triggers
     this.bindShuttleEvents();
+    this.renderForecastsPanel();
+  },
+
+  /**
+   * Renders AI transport forecast cards.
+   */
+  renderForecastsPanel() {
+    const list = $('#transport-forecasts-list');
+    if (!list) return;
+
+    const forecasts = STATE.get('transportForecasts');
+    const items = forecasts?.transportForecasts || [];
+    if (items.length === 0) {
+      list.innerHTML = '<p style="color:var(--text-secondary); font-size:0.9rem;">Forecasts will appear when transport data is loaded.</p>';
+      return;
+    }
+
+    list.innerHTML = items.map((f) => `
+      <div class="card" style="padding:12px; border-left:4px solid var(--primary-color);">
+        <strong>${escapeHTML(f.name)}</strong>
+        <p style="font-size:0.85rem; margin:6px 0;">Predicted delay: <strong>${f.predictedDelayMin} min</strong></p>
+        <p style="font-size:0.8rem; color:var(--text-secondary);">${escapeHTML(f.recommendedAction)} • Demand surge ${f.demandSurgePct}%</p>
+        <span style="font-size:0.75rem;">Confidence: ${f.confidencePercent}%</span>
+      </div>
+    `).join('');
   },
 
   /**

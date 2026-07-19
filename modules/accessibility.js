@@ -5,14 +5,8 @@
 import { STATE } from '../js/state.js';
 import { CONSTANTS } from '../js/constants.js';
 import { $, escapeHTML } from '../js/utils.js';
+import { generateAccessibilityRoutes } from '../services/accessibilityAI.js';
 
-/**
- * Normalizes accessibility theme, font, and motion selections into a deterministic class list.
- * @param {string} themeName - Theme identifier.
- * @param {string} fontScale - Font scale identifier.
- * @param {string} motionStyle - Motion preference identifier.
- * @returns {Array<string>} CSS class names for the current accessibility state.
- */
 export function buildAccessibilityClassList(themeName = 'dark', fontScale = 'normal', motionStyle = 'normal') {
   const classes = [];
   if (themeName && themeName !== 'dark') {
@@ -35,6 +29,7 @@ export const ACCESSIBILITY = {
     STATE.subscribe('theme', (val) => this.applyTheme(val));
     STATE.subscribe('fontSize', (val) => this.applyFontSize(val));
     STATE.subscribe('motion', (val) => this.applyMotion(val));
+    STATE.subscribe('accessibilityRoutes', () => this.renderRoutesPanel());
   },
 
   /**
@@ -43,6 +38,12 @@ export const ACCESSIBILITY = {
   render() {
     const container = $('#view-accessibility');
     if (!container) return;
+
+    generateAccessibilityRoutes({
+      gates: STATE.get('gates'),
+      incidents: STATE.get('incidents'),
+      activeScenario: STATE.get('activeScenario')
+    });
 
     const theme = STATE.get('theme') || 'dark';
     const font = STATE.get('fontSize') || 'normal';
@@ -120,10 +121,41 @@ export const ACCESSIBILITY = {
           </div>
         </div>
       </div>
+
+      <div class="card" id="accessibility-routes-panel" style="margin-top:1rem;">
+        <div class="section-header" style="border-bottom:1px solid var(--border-color); padding-bottom:8px; margin-bottom:10px;">
+          <h2><i class="fas fa-route" style="color:var(--accent-color);"></i> AI Accessibility Routes</h2>
+          <span class="status-badge status-success">Wheelchair Optimized</span>
+        </div>
+        <div id="accessibility-routes-list" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px;"></div>
+      </div>
     `;
 
-    // Bind event handlers
     this.bindPreferencesEvents();
+    this.renderRoutesPanel();
+  },
+
+  /**
+   * Renders AI-generated accessibility route recommendations.
+   */
+  renderRoutesPanel() {
+    const list = $('#accessibility-routes-list');
+    if (!list) return;
+
+    const routes = STATE.get('accessibilityRoutes') || [];
+    if (routes.length === 0) {
+      list.innerHTML = '<p style="color:var(--text-secondary); font-size:0.9rem;">AI routes will generate based on current gate and incident status.</p>';
+      return;
+    }
+
+    list.innerHTML = routes.map((r) => `
+      <div class="card" style="padding:12px; border-left:4px solid var(--secondary-color);">
+        <strong>${escapeHTML(r.title)}</strong>
+        <p style="font-size:0.85rem; margin:6px 0; color:var(--text-secondary);">${escapeHTML(r.description)}</p>
+        <p style="font-size:0.8rem;"><i class="fas fa-wheelchair"></i> ${escapeHTML(r.route)}</p>
+        <span style="font-size:0.75rem;">Confidence: ${r.confidencePercent}%${r.alternativeDuringEmergency ? ' • Emergency alt.' : ''}</span>
+      </div>
+    `).join('');
   },
 
   /**

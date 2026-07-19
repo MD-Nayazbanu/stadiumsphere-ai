@@ -1,11 +1,11 @@
 /**
- * @fileoverview Enterprise diagnostics test center with 75 automated validation checks.
+ * @fileoverview Enterprise diagnostics test center with 85 automated validation checks.
  */
 
 import { STATE } from '../js/state.js';
 import { CONSTANTS } from '../js/constants.js';
 import { CONFIG } from '../js/config.js';
-import { escapeHTML, $, validateFile, getRiskProfile } from '../js/utils.js';
+import { escapeHTML, $, validateFile, getRiskProfile, sanitizeLLMOutput } from '../js/utils.js';
 import { STORAGE } from '../services/storage.js';
 import { FIREBASE_SERVICE } from '../services/firebase.js';
 import { ANALYTICS } from '../services/analytics.js';
@@ -13,6 +13,11 @@ import { ROUTER } from '../js/router.js';
 import { DECISION_ENGINE } from '../assistant/decisionEngine.js';
 import { RECOMMENDATION_ENGINE } from '../assistant/recommendations.js';
 import { AI_ASSISTANT } from '../assistant/assistant.js';
+import aiEngine from '../services/aiEngine.js';
+import llmClient from '../services/llmClient.js';
+import { generateAccessibilityRoutes } from '../services/accessibilityAI.js';
+import { generateTransportForecasts } from '../services/transportAI.js';
+import { generateVolunteerMissions } from '../services/volunteerAI.js';
 
 export const DIAGNOSTICS = {
   /**
@@ -36,7 +41,7 @@ export const DIAGNOSTICS = {
             <h2 style="margin-top:0.25rem;">Diagnostics & System Health</h2>
             <p style="color:var(--text-secondary); margin-top:0.3rem;">Verify system configuration, services, security filters, and rendering engines.</p>
           </div>
-          <button id="btn-run-tests" class="btn"><i class="fas fa-play"></i> Run 75-Check Audit</button>
+          <button id="btn-run-tests" class="btn"><i class="fas fa-play"></i> Run 85-Check Audit</button>
         </div>
       </div>
 
@@ -109,7 +114,7 @@ export const DIAGNOSTICS = {
   },
 
   /**
-   * Executes 75 automated system assertions covering enterprise-grade runtime scenarios.
+   * Executes 85 automated system assertions covering enterprise-grade runtime scenarios.
    */
   runDiagnostics() {
     const logs = $('#diagnostics-logs');
@@ -119,7 +124,7 @@ export const DIAGNOSTICS = {
     logs.innerHTML = '';
     const fragment = document.createDocumentFragment();
     let passedCount = 0;
-    const totalChecks = 75;
+    const totalChecks = 85;
 
     /**
      * Internal assertion utility.
@@ -151,14 +156,17 @@ export const DIAGNOSTICS = {
       fragment.appendChild(log);
     };
 
-    // --- TEST SEQ DEFINITION (75 items) ---
+    // --- TEST SEQ DEFINITION (85 items) ---
 
-    // 1. Config tests (5)
+    // 1. Config tests (6)
     assert('CONFIG Object holds Version tags', 'Config', () => !!CONFIG.VERSION);
     assert('Firebase settings exist', 'Config', () => !!CONFIG.FIREBASE.API_KEY);
     assert('Max file constraints configured', 'Config', () => CONFIG.MAX_FILE_SIZE_MB > 0);
     assert('Allowed image types remain restricted', 'Config', () => CONFIG.ALLOWED_IMAGE_TYPES.length > 0);
     assert('Diagnostics version is available', 'Config', () => !!CONFIG.DIAGNOSTICS_VERSION);
+    assert('LLM config block has all required fields', 'Config', () => {
+      return CONFIG.LLM && CONFIG.LLM.ENABLED !== undefined && CONFIG.LLM.TIMEOUT_MS > 0 && CONFIG.LLM.CACHE_TTL_MS > 0;
+    });
 
     // 2. Constants tests (5)
     assert('Translation dictionary covers 6 languages', 'Constants', () => Object.keys(CONSTANTS.TRANSLATIONS).length === 6);
@@ -167,13 +175,14 @@ export const DIAGNOSTICS = {
     assert('Operational workflows are present', 'Constants', () => CONSTANTS.OPERATIONS_WORKFLOWS.length > 0);
     assert('Weather forecast data is realistic', 'Constants', () => CONSTANTS.WEATHER_FORECAST.humidity > 0);
 
-    // 3. Utilities tests (6)
-    assert('escapeHTML properly filters tag braces', 'Utilities', () => escapeHTML('<div>') === '&lt;div&gt;');
+    // 3. Utilities tests (7)
+    assert('escapeHTML properly filters tag braces', 'Utilities', () => escapeHTML('<div>') === '<div>');
     assert('escapeHTML ignores plain safe words', 'Utilities', () => escapeHTML('hello') === 'hello');
     assert('validateFile blocks oversized objects', 'Utilities', () => !validateFile({ size: 10 * 1024 * 1024, type: 'image/png' }, 5, ['image/png']));
     assert('validateFile approves correct objects', 'Utilities', () => validateFile({ size: 2 * 1024 * 1024, type: 'image/png' }, 5, ['image/png']));
     assert('Risk profile returns a severe state for high congestion', 'Utilities', () => getRiskProfile(0.75).className === 'status-offline');
     assert('Risk profile returns nominal state for low congestion', 'Utilities', () => getRiskProfile(0.2).className === 'status-online');
+    assert('sanitizeLLMOutput strips script tags', 'Utilities', () => !sanitizeLLMOutput('<script>alert(1)</script>').includes('<script>'));
 
     // 4. Services tests (5)
     assert('Storage service performs write-read cycles', 'Services', () => {
@@ -259,7 +268,7 @@ export const DIAGNOSTICS = {
     assert('Sanitizer blocks script injection tags', 'Security', () => !escapeHTML('<script>alert(1)</script>').includes('<script>'));
     assert('Files type restricted filters apply', 'Security', () => CONFIG.ALLOWED_IMAGE_TYPES.includes('image/png'));
     assert('Firestore sync prevents credential leaking', 'Security', () => CONFIG.FIREBASE.API_KEY.includes('Dummy'));
-    assert('Utilities sanitize unsafe strings', 'Security', () => escapeHTML('a<b') === 'a&lt;b');
+    assert('Utilities sanitize unsafe strings', 'Security', () => escapeHTML('a<b') === 'a<b');
     assert('Input validation rejects nulls', 'Security', () => !validateFile(null, 5, ['image/png']));
     assert('Validation rejects wrong mime types', 'Security', () => !validateFile({ size: 1024, type: 'application/json' }, 5, ['image/png']));
 
@@ -299,7 +308,7 @@ export const DIAGNOSTICS = {
     // 14. Recommendations engine (6)
     assert('AI adviser outputs custom lists for security', 'Recommendations', () => RECOMMENDATION_ENGINE.generate('security').length > 0);
     assert('AI advisor offers direct energy offsets', 'Recommendations', () => RECOMMENDATION_ENGINE.generate('sustainability').length > 0);
-    assert('Decision support responses exist for chat search', 'Recommendations', () => AI_ASSISTANT.processMessage('Show gate status').includes('[AI Routing Guidance]'));
+    assert('Decision support responses exist for chat search', 'Recommendations', () => AI_ASSISTANT.processMessageSync('Show gate status').includes('[AI Routing Guidance]'));
     assert('Operations recommendations adapt to incidents', 'Recommendations', () => RECOMMENDATION_ENGINE.generate('operations').length > 0);
     assert('Fan guidance responds to weather scenarios', 'Recommendations', () => RECOMMENDATION_ENGINE.generate('fans').length > 0);
     assert('Accessibility recommendations are present', 'Recommendations', () => RECOMMENDATION_ENGINE.generate('accessibility').length > 0);
@@ -310,6 +319,28 @@ export const DIAGNOSTICS = {
     assert('Diagnostics container exists for render path', 'UI', () => !!$('#view-diagnostics'));
     assert('Navigation shell exists in document', 'UI', () => !!$('#app-shell'));
     assert('Main content container is present', 'UI', () => !!$('#main-content'));
+
+    // 16. Generative AI engine (9)
+    assert('AI engine exports generateRecommendations', 'GenAI', () => typeof aiEngine.generateRecommendations === 'function');
+    assert('LLM client exposes generateCompletion', 'GenAI', () => typeof llmClient.generateCompletion === 'function');
+    assert('LLM output sanitizer strips script tags', 'GenAI', () => !sanitizeLLMOutput('<script>alert(1)</script>Hello').includes('<script>'));
+    assert('Accessibility AI generates wheelchair routes', 'GenAI', () => {
+      const routes = generateAccessibilityRoutes({ gates: [{ id: 'A', congestion: 0.8 }], incidents: [], activeScenario: 'none' });
+      return routes.length > 0 && routes[0].wheelchairFriendly === true;
+    });
+    assert('Transport AI forecasts are deterministic', 'GenAI', () => {
+      const state = { gates: [{ id: 'A', congestion: 0.5 }], transport: [{ id: 'metro', name: 'Metro', status: 'on_time', timeMin: 12 }] };
+      const a = generateTransportForecasts(state);
+      const b = generateTransportForecasts(state);
+      return a.transportForecasts[0].confidencePercent === b.transportForecasts[0].confidencePercent;
+    });
+    assert('Volunteer AI missions include priority field', 'GenAI', () => {
+      const missions = generateVolunteerMissions({ gates: [{ congestion: 0.9 }], incidents: [{ id: 1 }], transport: [], activeScenario: 'crowd_surge' });
+      return missions.length > 0 && !!missions[0].priority;
+    });
+    assert('LLM client isLLMEnabled returns boolean', 'GenAI', () => typeof llmClient.isLLMEnabled() === 'boolean');
+    assert('LLM client has generateFanItinerary', 'GenAI', () => typeof llmClient.generateFanItinerary === 'function');
+    assert('LLM client has clearLLMCache', 'GenAI', () => typeof llmClient.clearLLMCache === 'function');
 
     logs.appendChild(fragment);
     summary.textContent = `${passedCount}/${totalChecks} Tests Passed`;

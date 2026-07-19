@@ -9,7 +9,7 @@ import { DECISION_ENGINE } from '../assistant/decisionEngine.js';
 import { RECOMMENDATION_ENGINE } from '../assistant/recommendations.js';
 import { $, escapeHTML, getRiskProfile } from '../js/utils.js';
 import { renderKPICard, renderStatusBadge, renderAIInsightBanner } from '../js/components.js';
-import { buildOperationalSnapshot, buildOperationalHeadline } from '../js/operationalAnalytics.js';
+import { buildOperationalSnapshot, buildOperationalHeadline, buildPredictiveAnalytics } from '../js/operationalAnalytics.js';
 
 export const DASHBOARD = {
   /**
@@ -19,6 +19,8 @@ export const DASHBOARD = {
     STATE.subscribe('activeScenario', () => this.render());
     STATE.subscribe('gates', () => this.render());
     STATE.subscribe('incidents', () => this.render());
+    STATE.subscribe('recommendations', () => this.render());
+    STATE.subscribe('timeline', () => this.render());
   },
 
   /**
@@ -47,12 +49,19 @@ export const DASHBOARD = {
     const transportDelayed = transport.some(t => t.status === 'delayed');
     const parkingAvg = CONSTANTS.PARKING_DECK_STATUS.reduce((sum, d) => sum + d.loadPct, 0) / CONSTANTS.PARKING_DECK_STATUS.length;
 
-    // AI recommendations for the Dashboard
-    const reps = RECOMMENDATION_ENGINE.generate('dashboard');
+    // AI recommendations for the Dashboard — prefer live AI outputs from STATE.recommendations
+    const stateRecs = STATE.get('recommendations') || [];
     let recsHtml = '';
-    reps.forEach(r => {
-      recsHtml += renderAIInsightBanner(r.title, r.desc, r.priority, r.reasoning);
-    });
+
+    if (stateRecs.length > 0) {
+      stateRecs.forEach(r => {
+        recsHtml += renderAIInsightBanner(r.title, r.desc, r.priority, r.reasoning || r.desc || 'AI generated recommendation');
+      });
+    } else {
+      // Fallback to legacy recommendation engine
+      const reps = RECOMMENDATION_ENGINE.generate('dashboard');
+      reps.forEach(r => { recsHtml += renderAIInsightBanner(r.title, r.desc, r.priority, r.reasoning); });
+    }
 
     // Parse active alert banner
     let alertBannerHtml = '';
@@ -267,6 +276,51 @@ export const DASHBOARD = {
             </div>
             <div class="recommendation-list">
               ${recsHtml}
+            </div>
+          </div>
+
+          <!-- Predictive Analytics Cards -->
+          <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="section-header">
+              <h2><i class="fas fa-chart-area" style="color:var(--primary-color);"></i> Predictive Analytics</h2>
+              ${renderStatusBadge('Forecast (AI)', 'success')}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:0.88rem;">
+              ${(() => {
+                const preds = buildPredictiveAnalytics({ gates, transport });
+                const topGate = preds.gatePredictions && preds.gatePredictions.length ? preds.gatePredictions.sort((a,b) => b.predictedQueue - a.predictedQueue)[0] : null;
+                return `
+                  <div style="display:flex; justify-content:space-between;"><span>Avg Predicted Queue</span><strong>${preds.avgPredictedQueue}</strong></div>
+                  <div style="display:flex; justify-content:space-between;"><span>Overall Confidence</span><strong>${preds.overallConfidencePercent}%</strong></div>
+                  <div style="border-top:1px solid var(--border-color); padding-top:6px;">
+                    <small style="color:var(--text-secondary);">Top Predicted Pressure Point</small>
+                    <div style="font-weight:700; margin-top:4px;">${topGate ? topGate.gateName + ' — ' + topGate.predictedQueue + ' people' : 'No pressure predicted'}</div>
+                  </div>
+                `;
+              })()}
+            </div>
+          </div>
+
+          <!-- Live Operational Timeline -->
+          <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="section-header">
+              <h2><i class="fas fa-stream" style="color:var(--primary-color);"></i> Live Operational Timeline</h2>
+              ${renderStatusBadge('AI Timeline', 'success')}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow:auto; font-size:0.88rem;">
+              ${(() => {
+                const timeline = STATE.get('timeline') || [];
+                if (timeline.length === 0) return '<div style="color:var(--text-secondary);">No timeline events yet.</div>';
+                return timeline.slice(-12).reverse().map(ev => `
+                  <div style="display:flex; gap:8px; align-items:flex-start;">
+                    <div style="width:56px; text-align:right; color:var(--text-secondary); font-size:0.8rem;">${ev.timeLabel}</div>
+                    <div style="flex:1;">
+                      <div style="font-weight:700;">${escapeHTML(ev.headline)}</div>
+                      <div style="color:var(--text-secondary); font-size:0.85rem;">${escapeHTML((ev.details && ev.details.recommendation && ev.details.recommendation.reasoning) || '')}</div>
+                    </div>
+                  </div>
+                `).join('');
+              })()}
             </div>
           </div>
 

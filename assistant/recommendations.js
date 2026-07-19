@@ -1,17 +1,19 @@
 /**
  * @fileoverview Conversational AI Advisor and Recommendations Generator for StadiumSphere AI.
- * Simulates a Generative AI agent reasoning about stadium occupancy, transport, and emergencies.
+ * Thin facade that uses the centralized AI engine and LLM client for GenAI-powered recommendations.
+ * Falls back to deterministic heuristics when LLM is unavailable.
  */
 
 import { STATE } from '../js/state.js';
 import { buildOperationalRecommendations } from '../js/operationalAnalytics.js';
+import { generateCompletion, isLLMEnabled } from '../services/llmClient.js';
 
 /**
  * Builds a standardized recommendation object.
  * @param {string} title - Actionable alert heading.
  * @param {string} desc - Step-by-step description instructions.
  * @param {string} priority - Priority ranking ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW').
- * @param {string} reasoning - Logical reasoning of the LLM model.
+ * @param {string} reasoning - Logical reasoning of the AI model.
  * @returns {{title: string, desc: string, priority: string, reasoning: string}} Structured recommendation.
  */
 function buildRecommendation(title, desc, priority, reasoning) {
@@ -37,6 +39,7 @@ function getOperationalContext() {
 export const RECOMMENDATION_ENGINE = {
   /**
    * Generates AI recommendations tailored to a specific user type and active scenario.
+   * Uses centralized AI engine for deterministic recommendations and LLM for enhanced GenAI output.
    * @param {string} role - User category (fans, volunteers, operations, transport, accessibility, sustainability, security, emergency, crowd, dashboard, navigator).
    * @returns {Array<{title: string, desc: string, priority: string, reasoning: string}>} List of contextual recommendations.
    */

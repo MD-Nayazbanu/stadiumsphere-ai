@@ -166,18 +166,23 @@ function setupChatWidget() {
     }
   });
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const txt = input.value.trim();
     if (!txt) return;
 
     appendMessage(txt, 'user');
     input.value = '';
+    setChatLoading(true);
 
-    setTimeout(() => {
-      const response = AI_ASSISTANT.processMessage(txt);
-      appendMessage(response, 'assistant');
-    }, 450);
+    try {
+      const result = await AI_ASSISTANT.processMessage(txt);
+      appendMessage(result.text, 'assistant');
+    } catch {
+      appendMessage('**[StadiumSphere AI]** Unable to process your request. Please try again.', 'assistant');
+    } finally {
+      setChatLoading(false);
+    }
   });
 
   const initialOpen = STATE.get('assistantOpen') ?? true;
@@ -201,6 +206,7 @@ function setChatState(open, options = {}) {
   chat.classList.toggle(CHAT_OPEN_CLASS, open);
   chat.classList.toggle(CHAT_CLOSED_CLASS, !open);
   chat.setAttribute('aria-hidden', String(!open));
+  chat.setAttribute('aria-modal', String(open));
   launcher.setAttribute('aria-expanded', String(open));
   launcher.classList.toggle('is-visible', !open);
   STATE.set('assistantOpen', open);
@@ -233,8 +239,39 @@ function appendMessage(text, sender) {
   msg.innerHTML = formatted;
   container.appendChild(msg);
 
-  // Scroll to bottom
+  if (sender === 'assistant') {
+    const announcer = $('#screen-reader-announcer');
+    if (announcer) {
+      announcer.textContent = text.replace(/\*\*/g, '');
+    }
+  }
+
   container.scrollTop = container.scrollHeight;
+}
+
+/**
+ * Toggles loading state on the chat widget for GenAI requests.
+ * @param {boolean} loading
+ */
+function setChatLoading(loading) {
+  const messages = $('#chat-messages');
+  const input = $('#chat-input');
+  const existing = $('#chat-loading-indicator');
+
+  if (messages) messages.setAttribute('aria-busy', String(loading));
+  if (input) input.disabled = loading;
+
+  if (loading && !existing) {
+    const indicator = document.createElement('div');
+    indicator.id = 'chat-loading-indicator';
+    indicator.className = 'ai-msg ai-msg-assistant';
+    indicator.setAttribute('aria-live', 'polite');
+    indicator.textContent = 'AI is thinking...';
+    messages?.appendChild(indicator);
+    messages.scrollTop = messages.scrollHeight;
+  } else if (!loading && existing) {
+    existing.remove();
+  }
 }
 
 // Bootstrap once DOM loads

@@ -4,6 +4,8 @@
 
 import { STATE } from '../js/state.js';
 import { CONSTANTS } from '../js/constants.js';
+import { buildOperationalSnapshot } from '../js/operationalAnalytics.js';
+import aiEngine from '../services/aiEngine.js';
 
 function createScenarioState() {
   return {
@@ -193,6 +195,41 @@ export const DECISION_ENGINE = {
       incidents: state.incidents,
       sustainability: state.sustainability
     });
+
+    // Build an operational snapshot and request AI-generated recommendations
+    try {
+      const currentState = {
+        gates: STATE.get('gates'),
+        incidents: STATE.get('incidents'),
+        transport: STATE.get('transport'),
+        activeScenario: STATE.get('activeScenario')
+      };
+
+      const snapshot = buildOperationalSnapshot(currentState);
+      const aiRecs = aiEngine.generateRecommendations(snapshot, currentState);
+
+      // Map AI recommendations into the global store while preserving legacy format
+      const mapped = aiRecs.map((r) => ({
+        title: r.title,
+        desc: r.action || r.reasoning,
+        priority: r.priority,
+        reasoning: r.reasoning,
+        expectedImpactPercent: r.expectedImpactPercent,
+        confidencePercent: r.confidencePercent,
+        timeLabel: r.timeLabel
+      }));
+
+      STATE.update({ recommendations: mapped });
+
+      // Append timeline events for each recommendation
+      const existingTimeline = STATE.get('timeline') || [];
+      const events = aiRecs.map((r) => aiEngine.createTimelineEvent(r.title, { recommendation: r }));
+      STATE.update({ timeline: [...existingTimeline, ...events] });
+    } catch (e) {
+      // Non-fatal — ensure original behavior remains unchanged
+      // eslint-disable-next-line no-console
+      console.warn('AI recommendation generation failed', e);
+    }
 
     if (typeof window !== 'undefined' && typeof window.toastNotification === 'function') {
       window.toastNotification(

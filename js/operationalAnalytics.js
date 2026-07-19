@@ -5,6 +5,7 @@
 
 import { CONSTANTS } from './constants.js';
 import { getRiskProfile } from './utils.js';
+import aiEngine from '../services/aiEngine.js';
 
 /**
  * Builds a normalized operational snapshot from the reactive store.
@@ -59,45 +60,49 @@ export function predictQueueDuration(gate, scenario = 'none') {
  */
 export function buildOperationalRecommendations(state) {
   const snapshot = buildOperationalSnapshot(state);
-  const recommendations = [];
 
-  if (snapshot.activeIncidentCount > 0) {
-    recommendations.push({
-      title: 'Incident Command Escalation',
-      desc: 'Verify responder arrival and open alternate support lanes for affected sectors.',
-      priority: 'CRITICAL',
-      reasoning: 'Active incident log indicates immediate coordination is required.'
-    });
-  }
+  // Use AI engine to produce structured recommendations. Keep compatibility
+  // with legacy UI by mapping AI fields to expected properties.
+  const aiRecs = aiEngine.generateRecommendations(snapshot, state);
 
-  if (snapshot.transportDelayActive) {
-    recommendations.push({
-      title: 'Shuttle Frequency Boost',
-      desc: 'Increase shuttle cadence by 20% to absorb displaced metro riders.',
-      priority: 'HIGH',
-      reasoning: 'Metro disruption is increasing outbound queue pressure across the plaza.'
-    });
-  }
+  return aiRecs.map((r) => ({
+    title: r.title,
+    desc: r.action || r.reasoning,
+    priority: r.priority || 'LOW',
+    reasoning: r.reasoning || r.action || '',
+    expectedImpactPercent: r.expectedImpactPercent,
+    confidencePercent: r.confidencePercent
+  }));
+}
 
-  if (snapshot.avgCongestion > 0.7) {
-    recommendations.push({
-      title: 'Gate Load Balancing',
-      desc: 'Open adjacent gate capacity and adjust crowd-control barriers for safer throughput.',
-      priority: 'HIGH',
-      reasoning: 'High-density ingress suggests a bottleneck is forming near the primary gate cluster.'
-    });
-  }
+/**
+ * Build predictive analytics summary for all gates and key transport vectors.
+ * @param {Object} state
+ */
+export function buildPredictiveAnalytics(state) {
+  const gates = state?.gates || [];
+  const gatePredictions = gates.map((g) => aiEngine.predictGateMetrics(g));
 
-  if (recommendations.length === 0) {
-    recommendations.push({
-      title: 'Nominal Operations',
-      desc: 'Maintain standard staffing coverage and continue environmental monitoring.',
-      priority: 'LOW',
-      reasoning: 'No material anomalies were detected in the current operational outlook.'
-    });
-  }
+  const avgPredictedQueue = gatePredictions.length
+    ? Math.round(gatePredictions.reduce((s, p) => s + p.predictedQueue, 0) / gatePredictions.length)
+    : 0;
 
-  return recommendations;
+  return {
+    gatePredictions,
+    avgPredictedQueue,
+    overallConfidencePercent: gatePredictions.length
+      ? Math.round(gatePredictions.reduce((s, p) => s + (p.confidencePercent || 80), 0) / gatePredictions.length)
+      : 80
+  };
+}
+
+/**
+ * Create a timeline event via AI engine wrapper.
+ * @param {string} headline
+ * @param {Object} meta
+ */
+export function createOperationalTimelineEvent(headline, meta = {}) {
+  return aiEngine.createTimelineEvent(headline, meta);
 }
 
 /**
